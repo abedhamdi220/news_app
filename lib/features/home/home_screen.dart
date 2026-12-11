@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app2/core/datasource/remote_data/api_service.dart';
+import 'package:news_app2/core/repos/news_repository.dart';
+import 'package:news_app2/features/home/components/categories_list.dart';
+import 'package:news_app2/features/home/components/top_headline.dart';
+import 'package:news_app2/features/home/components/trending_news.dart';
+import 'package:news_app2/features/home/cubit/home_cubit.dart';
+
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (BuildContext context) {
+        return HomeCubit(NewsRepository(ApiService()));
+      },
+      child: Scaffold(body: CustomScrollView(slivers: [TrendingNews(), CategoriesList(), TopHeadline()])),
+    );
+  }
+}
