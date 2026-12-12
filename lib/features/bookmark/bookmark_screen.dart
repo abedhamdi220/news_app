@@ -18,8 +18,8 @@ class BookmarkScreen extends StatelessWidget {
           title: const Text("Bookmarks"),
           centerTitle: true,
           actions: [
-            BlocBuilder<BookmarkCubit,BookmarkState>(
-              builder: (context,state) {
+            BlocBuilder<BookmarkCubit, BookmarkState>(
+              builder: (context, state) {
                 if (state.bookmarks.isEmpty) return const SizedBox();
 
                 return PopupMenuButton<String>(
@@ -28,36 +28,39 @@ class BookmarkScreen extends StatelessWidget {
                       _showClearConfirmation(context);
                     }
                   },
-                  itemBuilder:
-                      (context) => [
-                        const PopupMenuItem(
-                          value: 'clear',
-                          child: Row(
-                            children: [
-                              Icon(Icons.delete_outline, color: Colors.red),
-                              SizedBox(width: 8),
-                              Text('Clear All'),
-                            ],
-                          ),
-                        ),
-                      ],
+                  itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'clear',
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete_outline, color: Colors.red),
+                          SizedBox(width: 8),
+                          Text('Clear All'),
+                        ],
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
           ],
         ),
-        body:  BlocBuilder<BookmarkCubit,BookmarkState>(
-          builder: (context,state) {
+        body: BlocBuilder<BookmarkCubit, BookmarkState>(
+          builder: (context, state) {
             switch (state.bookmarksStatus) {
+              case RequestStatusEnum.initial:
               case RequestStatusEnum.loading:
                 return const Center(child: CircularProgressIndicator());
-
               case RequestStatusEnum.error:
                 return Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.error_outline, size: 64, color: Colors.red),
+                      const Icon(
+                        Icons.error_outline,
+                        size: 64,
+                        color: Colors.red,
+                      ),
                       SizedBox(height: AppSizes.ph16),
                       Text(
                         state.errorMessage ?? 'An error occurred',
@@ -65,7 +68,8 @@ class BookmarkScreen extends StatelessWidget {
                       ),
                       SizedBox(height: AppSizes.ph16),
                       ElevatedButton(
-                        onPressed: () => context.read<BookmarkCubit>().loadBookmarks(),
+                        onPressed: () =>
+                            context.read<BookmarkCubit>().loadBookmarks(),
                         child: const Text('Retry'),
                       ),
                     ],
@@ -87,7 +91,9 @@ class BookmarkScreen extends StatelessWidget {
                           itemCount: state.bookmarks.length,
                           itemBuilder: (context, index) {
                             final bookmark = state.bookmarks[index];
-                            final article = context.read<BookmarkCubit>().getArticleFromBookmark(bookmark);
+                            final article = context
+                                .read<BookmarkCubit>()
+                                .getArticleFromBookmark(bookmark);
 
                             return Dismissible(
                               key: Key(bookmark.url),
@@ -96,13 +102,18 @@ class BookmarkScreen extends StatelessWidget {
                                 alignment: Alignment.centerRight,
                                 padding: EdgeInsets.only(right: AppSizes.pw20),
                                 color: Colors.red,
-                                child: const Icon(Icons.delete, color: Colors.white),
+                                child: const Icon(
+                                  Icons.delete,
+                                  color: Colors.white,
+                                ),
                               ),
                               confirmDismiss: (direction) async {
                                 return await _showDeleteConfirmation(context);
                               },
                               onDismissed: (direction) {
-                                context.read<BookmarkCubit>().removeBookmark(bookmark.url);
+                                context.read<BookmarkCubit>().removeBookmark(
+                                  bookmark.url,
+                                );
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: const Text('Bookmark removed'),
@@ -110,7 +121,9 @@ class BookmarkScreen extends StatelessWidget {
                                     action: SnackBarAction(
                                       label: 'Undo',
                                       onPressed: () {
-                                        context.read<BookmarkCubit>().addBookmark(article);
+                                        context
+                                            .read<BookmarkCubit>()
+                                            .addBookmark(article);
                                       },
                                     ),
                                   ),
@@ -134,22 +147,21 @@ class BookmarkScreen extends StatelessWidget {
   Future<bool?> _showDeleteConfirmation(BuildContext context) {
     return showDialog<bool>(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Remove Bookmark'),
-            content: const Text('Are you sure you want to remove this bookmark?'),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context, false),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: () => Navigator.pop(context, true),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                child: const Text('Remove'),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text('Remove Bookmark'),
+        content: const Text('Are you sure you want to remove this bookmark?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
           ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
     );
   }
 
@@ -158,33 +170,32 @@ class BookmarkScreen extends StatelessWidget {
 
     showDialog(
       context: context,
-      builder:
-          (context) => AlertDialog(
-            title: const Text('Clear All Bookmarks'),
-            content: Text(
-              'Are you sure you want to remove all ${controller.bookmarkCount} bookmarks? This action cannot be undone.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancel'),
-              ),
-              ElevatedButton(
-                onPressed: () {
-                  controller.clearAllBookmarks();
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('All bookmarks cleared'),
-                      duration: Duration(seconds: 2),
-                    ),
-                  );
-                },
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
-                child: const Text('Clear All'),
-              ),
-            ],
+      builder: (context) => AlertDialog(
+        title: const Text('Clear All Bookmarks'),
+        content: Text(
+          'Are you sure you want to remove all ${controller.bookmarkCount} bookmarks? This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
           ),
+          ElevatedButton(
+            onPressed: () {
+              controller.clearAllBookmarks();
+              Navigator.pop(context);
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('All bookmarks cleared'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            },
+            style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+            child: const Text('Clear All'),
+          ),
+        ],
+      ),
     );
   }
 }

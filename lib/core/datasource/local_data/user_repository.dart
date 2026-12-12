@@ -32,7 +32,7 @@ class UserRepository {
     await userBox.put(Constants.currentUser, user);
   }
 
-  getUser() => userBox.get(Constants.currentUser);
+ UserModel? getUser() => userBox.get(Constants.currentUser);
 
   updateUser({
     String? name,
@@ -84,7 +84,7 @@ class UserRepository {
   }) async {
     final user = getUser();
 
-    if (user != null) {
+    if (user != null && user.email==email) {
       return "User Already Exists Please Login";
     }
 

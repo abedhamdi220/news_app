@@ -80,16 +80,20 @@ class OnboardingScreen extends StatelessWidget {
                               ),
                             ),
                             SizedBox(height: AppSizes.ph12),
-                            Text(
-                              model.description,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: AppSizes.sp16,
-                                color: Color(0xFF6E7191),
-                                fontWeight: FontWeight.w400,
+                            Expanded(
+                              child: Text(
+                                model.description,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: AppSizes.sp16,
+                                  color: Color(0xFF6E7191),
+                                  fontWeight: FontWeight.w400,
+
+                                ),
+                                // overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            Spacer(),
+                            SizedBox(height: AppSizes.h24,),
                           ],
                         );
                       },
@@ -105,7 +109,7 @@ class OnboardingScreen extends StatelessWidget {
                       );
                     },
                   ),
-                  SizedBox(height: AppSizes.ph112),
+                  SizedBox(height: AppSizes.ph100),
                   BlocBuilder<OnboardingCubit, OnboardingState>(
                     builder: (BuildContext context, state) {
                       return ElevatedButton(
@@ -123,6 +127,7 @@ class OnboardingScreen extends StatelessWidget {
                       );
                     },
                   ),
+                  SizedBox(height: AppSizes.ph20,)
                 ],
               ),
             ),

@@ -13,7 +13,7 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
   @override
   UserModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
-    dynamic field0, field1, field2, field3, field4;
+    dynamic field0, field1, field2, field3, field4, field5, field6;
     for (var i = 0; i < numOfFields; i++) {
       switch (reader.readByte()) {
         case 0:
@@ -26,6 +26,10 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
           field3 = reader.read();
         case 4:
           field4 = reader.read();
+        case 5:
+          field5 = reader.read();
+        case 6:
+          field6 = reader.read();
         default:
           reader.read();
       }
@@ -36,13 +40,15 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
       password: field2 as String?,
       countryName: field3 as String?,
       countryCode: field4 as String?,
+      accessToken: field5 == null ? '' : field5 as String?,
+      refreshToken: field6 == null ? '' : field6 as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, UserModel obj) {
     writer
-      ..writeByte(5)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
@@ -52,7 +58,11 @@ class UserModelAdapter extends TypeAdapter<UserModel> {
       ..writeByte(3)
       ..write(obj.countryName)
       ..writeByte(4)
-      ..write(obj.countryCode);
+      ..write(obj.countryCode)
+      ..writeByte(5)
+      ..write(obj.accessToken)
+      ..writeByte(6)
+      ..write(obj.refreshToken);
   }
 
   @override
