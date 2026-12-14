@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app2/core/constants/app_sizes.dart';
-import 'package:news_app2/core/datasource/remote_data/api_service.dart';
+import 'package:news_app2/core/datasource/remote_data/news/news_api_service.dart';
 import 'package:news_app2/core/repos/news_repository.dart';
 import 'package:news_app2/features/details/news_details_screen.dart';
 import 'package:news_app2/features/search/cubit/search_cubit.dart';
@@ -13,7 +13,7 @@ class SearchScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<SearchCubit>(
       create: (BuildContext context) {
-        return SearchCubit(NewsRepository(ApiService()));
+        return SearchCubit(NewsRepository(NewsApiService()));
       },
       child: Scaffold(
         appBar: AppBar(title: Text("Search"), centerTitle: true),

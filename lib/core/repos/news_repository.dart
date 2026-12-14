@@ -1,5 +1,5 @@
-import 'package:news_app2/core/datasource/remote_data/api_config.dart';
-import 'package:news_app2/core/datasource/remote_data/api_service.dart';
+import 'package:news_app2/core/datasource/remote_data/news/news_api_config.dart';
+import 'package:news_app2/core/datasource/remote_data/news/news_api_service.dart';
 import 'package:news_app2/features/home/models/news_article_model.dart';
 
 abstract class BaseNewsRepository {
@@ -13,15 +13,14 @@ abstract class BaseNewsRepository {
 class NewsRepository extends BaseNewsRepository {
   NewsRepository(this.apiService);
 
-  final BaseApiService apiService;
+  final BaseNewsApiService apiService;
 
   @override
   Future<List<NewsArticleModel>> getTopHeadLine({
     String? selectedCategory = "general",
   }) async {
     Map<String, dynamic> result = await apiService.get(
-      ApiConfig.topHeadlines,
-      ApiConfig.newsBaseUrl,
+      NewsApiConfig.topHeadlines,
       params: {"country": "us", "category": selectedCategory},
     );
 
@@ -33,8 +32,7 @@ class NewsRepository extends BaseNewsRepository {
   @override
   Future<List<NewsArticleModel>> getEverything({String? query = "news"}) async {
     Map<String, dynamic> result = await apiService.get(
-      ApiConfig.everything,
-      ApiConfig.newsBaseUrl,
+      NewsApiConfig.everything,
       params: {"q": query},
     );
 

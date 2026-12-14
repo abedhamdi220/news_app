@@ -31,7 +31,10 @@ class AuthCubit extends Cubit<AuthState> {
             status: RequestStatusEnum.loaded,
             userModel: userModel,
           ),
+
         );
+        await PreferencesManager().setBool("is_logged_in", true);
+
       }
     } catch (e) {
       emit(

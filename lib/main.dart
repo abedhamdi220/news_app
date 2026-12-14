@@ -6,6 +6,8 @@ import 'package:news_app2/core/theme/light_theme.dart';
 import 'package:news_app2/features/bookmark/data/bookmark_repository.dart';
 import 'package:news_app2/features/splash/splash_screen.dart';
 
+final GlobalKey<NavigatorState> navigateKey = GlobalKey<NavigatorState>();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -16,6 +18,8 @@ void main() async {
   await UserRepository().init();
 
   await BookmarkRepository().init();
+
+
 
   runApp(const MyApp());
 }
@@ -30,6 +34,7 @@ class MyApp extends StatelessWidget {
       minTextAdapt: true,
       builder: (ctx, _) {
         return MaterialApp(
+          navigatorKey: navigateKey,
           title: 'Tasky App',
           debugShowCheckedModeBanner: false,
           theme: lightTheme,
