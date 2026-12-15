@@ -1,6 +1,6 @@
 
 # news_app
-تطبيق أخبار
+news application integeated with free api_service using dio pakge
 
 # news_app2
 
